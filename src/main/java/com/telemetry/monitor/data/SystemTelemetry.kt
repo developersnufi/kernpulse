@@ -1,26 +1,17 @@
 package com.telemetry.monitor.data
 
-/**
- * Immutable domain model representing a single thermal zone sensor output.
- */
 data class ThermalSensor(
     val id: Int,
     val name: String,
     val tempCelsius: Float
 )
 
-/**
- * Domain model representing individual CPU core clock state.
- */
 data class CpuCoreInfo(
     val coreIndex: Int,
     val frequencyKhz: Long?,
     val policyId: Int
 )
 
-/**
- * Domain model representing dynamically discovered CPU frequency cluster topology.
- */
 data class CpuCluster(
     val clusterId: Int,
     val name: String,
@@ -31,9 +22,6 @@ data class CpuCluster(
     val avgFrequencyKhz: Long
 )
 
-/**
- * Detailed memory breakdown parsed from /proc/meminfo and ActivityManager.
- */
 data class MemoryBreakdown(
     val totalBytes: Long,
     val usedBytes: Long,
@@ -44,9 +32,6 @@ data class MemoryBreakdown(
     val swapFreeBytes: Long
 )
 
-/**
- * Complete, immutable snapshot of system hardware metrics.
- */
 data class SystemTelemetry(
     val timestampMs: Long,
     val batteryPercentage: Int,
