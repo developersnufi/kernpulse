@@ -13,18 +13,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 
-/**
- * Internal accumulator tracking rolling history without allocating initial dummy instances.
- */
 private data class HistoryAccumulator(
     val current: SystemTelemetry?,
     val historyMa: List<Int>,
     val ramRatios: List<Float>
 )
 
-/**
- * ViewModel orchestrating telemetry streaming, history ring buffers, freeze/pause toggles, and detail sheets.
- */
 class TelemetryViewModel(
     application: Application
 ) : AndroidViewModel(application) {
